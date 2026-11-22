@@ -210,3 +210,22 @@ Asignatura: Seguridad y Calidad en el Desarrollo de Software
 Código: ISY2202
 Institución: Duoc UC
 Actividad: Semana 2 - Aplicando conceptos de seguridad en el desarrollo de aplicaciones
+
+## Semana 5 - funcionalidades nuevas
+
+- Registro web público: `GET/POST /registro`. API: `POST /api/auth/registro`.
+- Publicar receta (login obligatorio): `GET/POST /recetas/nueva` y `POST /api/recetas` con JWT.
+- Mis recetas: `GET /recetas/mias`.
+- Detalle con foto, enlace de video y opciones para compartir por WhatsApp/Facebook.
+- Comentar y valorar: `POST /recetas/{id}/comentarios` y API `GET/POST /api/recetas/{id}/comentarios` (JWT).
+- Contraseñas nuevas protegidas con BCrypt; rol ROLE_USER definido por el servidor.
+
+**IMPORTANTE para bases existentes:** ejecutar **una sola vez** `database/migracion_semana5.sql` usando DBeaver antes de iniciar la versión nueva. No volver a ejecutar `schema.sql` ni `data.sql` en bases ya cargadas. En AWS: después de `git pull`, ejecutar la misma migración en MySQL y luego reconstruir solo el servicio `app`.
+
+Enlaces de fotos: HTTPS o `/img/foto.jpg`; videos: HTTPS. Si el video es un enlace de YouTube se abre en una pestaña nueva; si es una URL `.mp4` HTTPS se puede reproducir en la página.
+
+Para compartir una receta, el destinatario necesita iniciar sesión para ver el detalle, porque esa página continúa siendo privada según la pauta anterior.
+
+**Seguridad pendiente de infraestructura:** AWS aún utiliza HTTP; habilitar HTTPS antes de usar contraseñas reales. Estos usuarios y datos son de demostración académica.
+
+**SonarQube:** las pruebas con OWASP ZAP de Semana 3 son dinámicas y no reemplazan el análisis estático exigido en Semana 5. Generar la evidencia del análisis y corregir los hallazgos críticos antes de declarar el informe terminado.

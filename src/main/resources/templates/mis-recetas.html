@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis recetas · Recetas del Mundo</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><div th:replace="~{fragmentos :: cabecera}"></div>
+<main class="contenido">
+    <div class="titulo-pagina"><span class="sobrelinea">MI COCINA</span><h1><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#lista"></use></svg> Mis recetas</h1><p>Aquí puedes ver y editar todas las recetas que publicaste.</p></div>
+    <div class="barra-acciones"><a class="btn-principal" th:href="@{/recetas/nueva}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#mas"></use></svg> Nueva receta</a></div>
+    <p class="mensaje-vacio" th:if="${#lists.isEmpty(misRecetas)}">Todavía no tienes recetas publicadas. ¡Anímate a compartir la primera!</p>
+    <div class="grid-recetas">
+        <article class="receta-card" th:each="r : ${misRecetas}">
+            <div class="card-imagen"><img th:if="${r.fotografia != null and !#strings.isEmpty(r.fotografia)}" th:src="${r.fotografia}" th:alt="|Fotografía de ${r.nombre}|" loading="lazy"><div th:unless="${r.fotografia != null and !#strings.isEmpty(r.fotografia)}" class="sin-foto"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#foto"></use></svg></div></div>
+            <div class="card-contenido"><h3 th:text="${r.nombre}">Nombre</h3><p class="card-meta" th:text="|${r.paisOrigen} · ${r.tiempoCoccionMin} min|">Chile · 20 min</p>
+                <div class="card-acciones"><a class="btn-limpiar" th:href="@{/recetas/{id}(id=${r.id})}">Ver receta</a><a class="btn-principal" th:href="@{/recetas/{id}/editar(id=${r.id})}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#editar"></use></svg> Editar receta</a></div>
+            </div>
+        </article>
+    </div>
+</main><div th:replace="~{fragmentos :: pie}"></div></body></html>

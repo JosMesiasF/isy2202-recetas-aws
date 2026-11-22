@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear cuenta · Recetas del Mundo</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><div th:replace="~{fragmentos :: cabecera}"></div>
+<main class="contenido contenido-formulario">
+    <div class="titulo-pagina"><span class="sobrelinea">ÚNETE</span><h1><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#usuario"></use></svg> Crear cuenta</h1><p>Regístrate para publicar, comentar y valorar recetas.</p></div>
+    <div class="panel-formulario panel-corto">
+        <p class="mensaje-error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form class="form-vertical" th:action="@{/registro}" method="post">
+            <label>Nombre completo<input name="nombre" type="text" maxlength="100" required th:value="${nombre}" placeholder="Tu nombre"></label>
+            <label>Correo electrónico<input name="email" type="email" maxlength="150" required th:value="${email}" placeholder="tu@correo.com"></label>
+            <label>Contraseña (mínimo 8 caracteres)<input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password" placeholder="Crea una contraseña"></label>
+            <button class="btn-principal" type="submit"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#check"></use></svg> Registrarme</button>
+        </form><p class="texto-final">¿Ya tienes cuenta? <a th:href="@{/login}">Iniciar sesión</a></p>
+    </div>
+</main><div th:replace="~{fragmentos :: pie}"></div></body></html>

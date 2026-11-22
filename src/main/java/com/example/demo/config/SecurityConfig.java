@@ -16,7 +16,6 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -122,7 +121,7 @@ public class SecurityConfig {
                         SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                HttpMethod.POST, "/api/auth/login")
+                                HttpMethod.POST, "/api/auth/login", "/api/auth/registro")
                         .permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,
@@ -149,6 +148,7 @@ public class SecurityConfig {
                                 "/",
                                 "/recetas",
                                 "/recetas/buscar",
+                                "/registro",
                                 "/css/**",
                                 "/js/**",
                                 "/img/**",
@@ -161,13 +161,18 @@ public class SecurityConfig {
                                         "default-src 'self'; " +
                                                 "script-src 'self'; " +
                                                 "style-src 'self'; " +
-                                                "img-src 'self' data:; " +
+                                                "img-src 'self' https: data:; " +
+                                                "media-src 'self' https:; " +
                                                 "font-src 'self' data:; " +
                                                 "object-src 'none'; " +
                                                 "base-uri 'self'; " +
                                                 "frame-ancestors 'none'; " +
                                                 "form-action 'self'")))
-                .formLogin(Customizer.withDefaults());
+                // Formulario propio de login, sin alterar el JWT de /api/** ni CSRF web.
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/recetas", true)
+                        .permitAll());
 
         return http.build();
     }

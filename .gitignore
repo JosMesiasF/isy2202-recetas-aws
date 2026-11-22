@@ -36,3 +36,6 @@ build/
 
 # Archivos de registro
 *.log
+
+# Archivos temporales de SonarQube
+.sonar/

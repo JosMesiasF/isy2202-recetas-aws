@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar receta · Recetas del Mundo</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><div th:replace="~{fragmentos :: cabecera}"></div>
+<main class="contenido contenido-formulario">
+    <a class="volver" th:href="@{/recetas/mias}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#volver"></use></svg> Volver a mis recetas</a>
+    <div class="titulo-pagina"><span class="sobrelinea">MIS RECETAS</span><h1><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#editar"></use></svg> Editar receta</h1><p>Modifica lo que necesites y guarda los cambios.</p></div>
+    <div class="panel-formulario">
+        <p class="mensaje-error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form class="form-vertical" method="post" th:action="@{/recetas/{id}/editar(id=${receta.id})}">
+            <label>Nombre de la receta<input name="nombre" type="text" maxlength="150" required th:value="${receta.nombre}"></label>
+            <label>Ingredientes<textarea name="ingredientes" maxlength="4000" required rows="4" th:text="${receta.ingredientes}"></textarea></label>
+            <label>Instrucciones de preparación<textarea name="instrucciones" maxlength="8000" required rows="5" th:text="${receta.instrucciones}"></textarea></label>
+            <div class="form-grid"><label>Tipo de cocina<input type="text" name="tipoCocina" maxlength="100" required th:value="${receta.tipoCocina}"></label><label>País de origen<input type="text" name="paisOrigen" maxlength="100" required th:value="${receta.paisOrigen}"></label></div>
+            <div class="form-grid"><label>Tiempo (minutos)<input type="number" name="tiempoCoccionMin" min="1" max="1440" required th:value="${receta.tiempoCoccionMin}"></label><label>Dificultad<select name="dificultad"><option value="Baja" th:selected="${receta.dificultad == 'Baja'}">Baja</option><option value="Media" th:selected="${receta.dificultad == 'Media'}">Media</option><option value="Alta" th:selected="${receta.dificultad == 'Alta'}">Alta</option></select></label></div>
+            <div class="nota-formulario"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#foto"></use></svg> Si dejas vacía la foto o el video, se quitará ese contenido de la receta.</div>
+            <label>URL de fotografía <span class="opcional">(opcional)</span><input type="text" name="fotografia" maxlength="500" th:value="${receta.fotografia}" placeholder="https://.../foto.jpg"></label>
+            <label>URL de video <span class="opcional">(opcional)</span><input type="url" name="videoUrl" maxlength="500" th:value="${receta.videoUrl}" placeholder="https://www.youtube.com/watch?v=..."></label>
+            <div class="form-acciones"><button class="btn-principal" type="submit"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#check"></use></svg> Guardar cambios</button><a class="btn-limpiar" th:href="@{/recetas/{id}(id=${receta.id})}">Cancelar</a></div>
+        </form>
+    </div>
+</main><div th:replace="~{fragmentos :: pie}"></div></body></html>

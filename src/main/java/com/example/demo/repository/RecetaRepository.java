@@ -9,12 +9,14 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import java.util.List;
 
 public interface RecetaRepository
-        extends JpaRepository<Receta, Long>,
+                extends JpaRepository<Receta, Long>,
                 JpaSpecificationExecutor<Receta> {
 
-    // Obtener las 3 recetas mas recientes
-    List<Receta> findTop3ByOrderByFechaCreacionDesc();
+        List<Receta> findByAutorIdOrderByIdDesc(Long autorId);
 
-    // Obtener las 3 recetas mas populares
-    List<Receta> findTop3ByOrderByVisitasDesc();
+        // Obtener las 3 recetas mas recientes
+        List<Receta> findTop3ByOrderByFechaCreacionDesc();
+
+        // Obtener las 3 recetas mas populares
+        List<Receta> findTop3ByOrderByVisitasDesc();
 }

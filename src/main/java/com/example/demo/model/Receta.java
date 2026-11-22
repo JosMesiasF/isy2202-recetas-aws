@@ -34,11 +34,16 @@ public class Receta {
 
     private String fotografia;
 
+    @Column(name = "video_url", length = 500)
+    private String videoUrl;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
+    private Usuario autor;
+
     private Integer visitas;
 
-    @Column(name = "fecha_creacion",
-            insertable = false,
-            updatable = false)
+    @Column(name = "fecha_creacion", insertable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
     public Receta() {
@@ -114,6 +119,22 @@ public class Receta {
 
     public void setFotografia(String fotografia) {
         this.fotografia = fotografia;
+    }
+
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
+
+    public Usuario getAutor() {
+        return autor;
+    }
+
+    public void setAutor(Usuario autor) {
+        this.autor = autor;
     }
 
     public Integer getVisitas() {

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicar receta · Recetas del Mundo</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body><div th:replace="~{fragmentos :: cabecera}"></div>
+<main class="contenido contenido-formulario">
+    <div class="titulo-pagina"><span class="sobrelinea">MIS RECETAS</span><h1><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#mas"></use></svg> Publicar una receta</h1><p>Completa los datos. La foto y el video son opcionales.</p></div>
+    <div class="panel-formulario">
+        <p class="mensaje-error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/recetas/nueva}" method="post" class="form-vertical">
+            <label>Nombre de la receta<input type="text" name="nombre" maxlength="150" required placeholder="Ej: Completo italiano"></label>
+            <label>Ingredientes<textarea name="ingredientes" maxlength="4000" required rows="4" placeholder="Escribe los ingredientes que necesitas"></textarea></label>
+            <label>Instrucciones de preparación<textarea name="instrucciones" maxlength="8000" required rows="5" placeholder="Explica cómo preparar tu receta"></textarea></label>
+            <div class="form-grid"><label>Tipo de cocina<input type="text" name="tipoCocina" maxlength="100" required placeholder="Ej: Chilena"></label><label>País de origen<input type="text" name="paisOrigen" maxlength="100" required placeholder="Ej: Chile"></label></div>
+            <div class="form-grid"><label>Tiempo (minutos)<input type="number" name="tiempoCoccionMin" min="1" max="1440" required placeholder="20"></label><label>Dificultad<select name="dificultad"><option value="Baja">Baja</option><option value="Media">Media</option><option value="Alta">Alta</option></select></label></div>
+            <div class="nota-formulario"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#foto"></use></svg> Puedes agregar una imagen HTTPS o usar una de las imágenes de ejemplo en /img/</div>
+            <label>URL de fotografía <span class="opcional">(opcional)</span><input type="text" name="fotografia" maxlength="500" placeholder="https://.../foto.jpg o /img/pizza.jpg"></label>
+            <label>URL de video <span class="opcional">(opcional)</span><input type="url" name="videoUrl" maxlength="500" placeholder="https://www.youtube.com/watch?v=..."></label>
+            <div class="form-acciones"><button class="btn-principal" type="submit"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#check"></use></svg> Publicar receta</button><a class="btn-limpiar" th:href="@{/recetas/mias}">Cancelar</a></div>
+        </form>
+    </div>
+</main><div th:replace="~{fragmentos :: pie}"></div></body></html>

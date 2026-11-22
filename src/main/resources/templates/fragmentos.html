@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="header" th:fragment="cabecera">
+    <div class="header-contenedor">
+        <a class="logo" th:href="@{/recetas}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#libro"></use></svg> Recetas del Mundo</a>
+        <nav aria-label="Menú principal">
+            <a th:href="@{/recetas}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#inicio"></use></svg> Inicio</a>
+            <a th:href="@{/recetas/buscar}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#buscar"></use></svg> Buscar</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/recetas/nueva}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#mas"></use></svg> Publicar</a>
+            <a sec:authorize="isAuthenticated()" th:href="@{/recetas/mias}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#lista"></use></svg> Mis recetas</a>
+            <a sec:authorize="isAnonymous()" th:href="@{/registro}">Registrarse</a>
+            <a sec:authorize="isAnonymous()" class="btn-login" th:href="@{/login}"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#entrar"></use></svg> Iniciar sesión</a>
+            <span sec:authorize="isAuthenticated()" class="nav-cuenta" sec:authentication="name">Usuario</span>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" class="nav-logout">
+                <button class="btn-login btn-logout" type="submit"><svg class="ico" aria-hidden="true"><use href="/img/iconos.svg#salir"></use></svg> Salir</button>
+            </form>
+        </nav>
+    </div>
+</header>
+<footer th:fragment="pie"><div class="footer-contenedor"><span>Recetas del Mundo</span><span>Proyecto académico · ISY2202</span></div></footer>
+</body></html>
